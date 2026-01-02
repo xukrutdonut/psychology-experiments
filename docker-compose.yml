@@ -1,0 +1,65 @@
+services:
+  # Tatool Web - Complete experiment platform
+  tatool-web:
+    build: ./tatool-web
+    container_name: tatool-web
+    ports:
+      - "3003:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - MONGODB_URI=mongodb://mongodb:27017/tatool
+    volumes:
+      - tatool-data:/app/data
+    depends_on:
+      - mongodb
+    restart: unless-stopped
+    networks:
+      - psychology-network
+
+  # MongoDB for Tatool Web
+  mongodb:
+    image: mongo:5.0
+    container_name: psychology-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+    networks:
+      - psychology-network
+
+  # jsPsych - JavaScript experiment framework
+  jspsych:
+    build: ./jsPsych
+    container_name: jspsych-web
+    ports:
+      - "3006:80"
+    restart: unless-stopped
+    networks:
+      - psychology-network
+
+  # Nginx - Web portal to access all applications
+  web-portal:
+    image: nginx:alpine
+    container_name: psychology-portal
+    ports:
+      - "8080:80"
+      - "8443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/html:/usr/share/nginx/html:ro
+    depends_on:
+      - tatool-web
+      - jspsych
+    restart: unless-stopped
+    networks:
+      - psychology-network
+
+volumes:
+  tatool-data:
+  mongo-data:
+
+networks:
+  psychology-network:
+    driver: bridge

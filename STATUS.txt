@@ -1,0 +1,111 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║                                                                       ║
+║   🧠 PSYCHOLOGY EXPERIMENTS - CONTENEDORES ACTIVOS 🐳                ║
+║                                                                       ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+✅ ESTADO: TODOS LOS SERVICIOS CORRIENDO
+
+📊 CONTENEDORES ACTIVOS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. psychology-portal  → Nginx Alpine    → Puerto 8080
+  2. tatool-web        → Node.js 20       → Puerto 3003
+  3. jspsych-web       → Node.js 18       → Puerto 3006
+  4. psychology-mongo  → MongoDB 5.0      → Puerto 27017
+
+🌐 ACCESO WEB PRINCIPAL:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   👉 http://localhost:8080
+
+   Portal unificado con acceso a todas las aplicaciones:
+   • Página de bienvenida elegante
+   • Enlaces directos a Tatool Web y jsPsych
+   • Información sobre cada plataforma
+
+🎯 APLICACIONES DISPONIBLES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   TATOOL WEB
+   • URL Portal:  http://localhost:8080/tatool
+   • URL Directa: http://localhost:3003
+   • Base de datos: MongoDB integrada
+   • Gestión de participantes y experimentos
+   • Interfaz visual amigable
+
+   JSPSYCH
+   • URL Portal:  http://localhost:8080/jspsych
+   • URL Directa: http://localhost:3006
+   • Framework JavaScript para experimentos
+   • Ejemplos y documentación incluidos
+   • Altamente personalizable
+
+💾 BASE DE DATOS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   MongoDB 5.0
+   • Host: localhost
+   • Puerto: 27017
+   • Database: tatool
+   • Volumen persistente: mongo-data
+   • Acceso CLI: docker compose exec mongodb mongosh
+
+📝 GESTIÓN DE CONTENEDORES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   Ver estado:      docker compose ps
+   Ver logs:        docker compose logs -f
+   Ver logs app:    docker compose logs -f tatool-web
+   Detener todo:    docker compose down
+   Reiniciar:       docker compose restart
+   Reconstruir:     docker compose up -d --build
+
+   Scripts útiles:
+   • ./start.sh     → Iniciar todo
+   • ./help.sh      → Comandos rápidos
+
+🔧 ARQUITECTURA:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   [Usuario] → http://localhost:8080
+        ↓
+   [Nginx Portal] → Proxy inverso
+        ↓
+        ├─→ /tatool  → tatool-web:3000
+        ├─→ /jspsych → jspsych:3000
+        └─→ /        → index.html
+        
+   [tatool-web] ←→ [MongoDB]
+
+🔒 SEGURIDAD:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   ⚠️  DESARROLLO - No usar en producción sin:
+   • Configurar HTTPS (certificados SSL)
+   • Añadir autenticación en MongoDB
+   • Configurar firewall y límites de rate
+   • Variables de entorno seguras
+   • Backup automático de datos
+
+📦 VOLÚMENES PERSISTENTES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   tatool-data  → Datos de experimentos Tatool
+   mongo-data   → Base de datos MongoDB
+
+   Backup: Ver DOCKER_SETUP.md
+
+🌐 RED INTERNA:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   Network: psychology-experiments_psychology-network
+   Driver: bridge
+   Servicios pueden comunicarse por nombre de contenedor
+
+🎉 ¡SISTEMA LISTO PARA USAR!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   Abre tu navegador en: http://localhost:8080
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

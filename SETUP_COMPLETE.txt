@@ -1,0 +1,128 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║                                                                       ║
+║   🧠 PSYCHOLOGY EXPERIMENTS PLATFORM - DOCKER CONFIGURATION 🐳       ║
+║                                                                       ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+✅ CONFIGURACIÓN COMPLETADA
+
+📦 SERVICIOS DISPONIBLES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. 🌐 Portal Web Principal
+   • URL: http://localhost
+   • Descripción: Página de bienvenida con enlaces a todas las apps
+   • Tecnología: Nginx (Alpine Linux)
+
+2. 📱 Tatool Web
+   • URL: http://localhost/tatool
+   • Puerto directo: 3003
+   • Base de datos: MongoDB
+   • Características: Plataforma completa con GUI
+
+3. 🎯 jsPsych
+   • URL: http://localhost/jspsych
+   • Puerto directo: 3004
+   • Características: Framework JavaScript, ejemplos incluidos
+
+4. 💾 MongoDB
+   • Puerto: 27017
+   • Base de datos: tatool
+   • Persistencia: Volumen Docker
+
+🚀 INICIO RÁPIDO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   ./start.sh
+
+   Luego abre tu navegador en: http://localhost
+
+📁 ARCHIVOS CREADOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   ✓ docker-compose.yml         Configuración principal de Docker
+   ✓ start.sh                   Script de inicio automático
+   ✓ help.sh                    Comandos útiles de Docker
+   ✓ QUICKSTART.md              Guía de inicio rápido
+   ✓ DOCKER_SETUP.md            Documentación completa
+   ✓ .env.example               Variables de entorno (plantilla)
+   ✓ .dockerignore              Archivos ignorados por Docker
+   
+   ✓ nginx/nginx.conf           Configuración del proxy inverso
+   ✓ nginx/html/index.html      Portal web principal
+
+📝 COMANDOS PRINCIPALES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   Iniciar:        ./start.sh
+   Ver estado:     docker compose ps
+   Ver logs:       docker compose logs -f
+   Detener:        docker compose down
+   Reiniciar:      docker compose restart
+   Ayuda:          ./help.sh
+
+📖 DOCUMENTACIÓN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   • QUICKSTART.md      - Inicio en 3 pasos
+   • DOCKER_SETUP.md    - Guía completa de Docker
+   • README.md          - Información de aplicaciones
+   • help.sh            - Comandos de referencia rápida
+
+🔧 CARACTERÍSTICAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   ✓ Portal web unificado con acceso a todas las apps
+   ✓ Proxy inverso Nginx para enrutamiento
+   ✓ Persistencia de datos con volúmenes Docker
+   ✓ Red interna para comunicación entre servicios
+   ✓ Reinicio automático de contenedores
+   ✓ Configuración lista para desarrollo y producción
+
+⚙️  PUERTOS UTILIZADOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   80     → Portal Web / Nginx
+   3003   → Tatool Web (acceso directo)
+   3004   → jsPsych (acceso directo)
+   27017  → MongoDB
+
+💡 PRÓXIMOS PASOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   1. Ejecutar:  ./start.sh
+   2. Abrir:     http://localhost
+   3. Explorar:  Las aplicaciones desde el portal web
+   4. Crear:     Tus primeros experimentos psicológicos
+
+🔐 SEGURIDAD
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   • Para producción: Configura HTTPS con certificados SSL
+   • Cambia credenciales por defecto en MongoDB
+   • Revisa las variables de entorno en .env.example
+   • Implementa autenticación en las aplicaciones
+
+📦 VOLÚMENES DE DATOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   tatool-data    → Datos de experimentos Tatool
+   mongo-data     → Base de datos MongoDB
+
+   Backup: Ver DOCKER_SETUP.md sección "Volúmenes de Datos"
+
+🌟 CARACTERÍSTICAS AVANZADAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   • Escalabilidad: Añade más servicios en docker-compose.yml
+   • Monitoreo: Integra Prometheus/Grafana
+   • CI/CD: Compatible con pipelines de GitHub Actions
+   • Cloud: Despliega en AWS, Azure, Google Cloud
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   ✨ Todo listo para iniciar experimentos psicológicos!
+   
+   Ejecuta: ./start.sh
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

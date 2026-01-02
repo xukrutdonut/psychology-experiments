@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychology Experiments Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .app-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .app-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .app-card h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+        
+        .app-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .app-card .features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .app-card .features li {
+            color: #444;
+            padding: 5px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .app-card .features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: opacity 0.3s ease;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .status.running {
+            background: #10b981;
+            color: white;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            opacity: 0.8;
+        }
+        
+        .info-box {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 20px;
+            color: white;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .info-box h3 {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 Psychology Experiments Platform</h1>
+            <p>Suite completa de herramientas para experimentos psicológicos</p>
+        </div>
+        
+        <div class="info-box">
+            <h3>📋 Acceso Rápido</h3>
+            <p>Todas las aplicaciones están corriendo y disponibles. Haz clic en "Acceder" para abrir cada plataforma.</p>
+            <p><strong>URL Base:</strong> http://localhost:8080</p>
+        </div>
+        
+        <div class="apps-grid">
+            <!-- Tatool Web -->
+            <div class="app-card" onclick="window.location.href='/tatool'">
+                <span class="status running">● DISPONIBLE</span>
+                <h2>Tatool Web</h2>
+                <p>Plataforma web completa para crear y ejecutar experimentos psicológicos con base de datos integrada.</p>
+                <ul class="features">
+                    <li>Interfaz visual amigable</li>
+                    <li>Gestión de participantes</li>
+                    <li>Base de datos MongoDB</li>
+                    <li>Análisis en tiempo real</li>
+                </ul>
+                <a href="/tatool" class="btn">Acceder →</a>
+            </div>
+            
+            <!-- jsPsych -->
+            <div class="app-card" onclick="window.location.href='/jspsych'">
+                <span class="status running">● DISPONIBLE</span>
+                <h2>jsPsych</h2>
+                <p>Framework JavaScript líder para crear experimentos de psicología en navegadores web.</p>
+                <ul class="features">
+                    <li>Altamente personalizable</li>
+                    <li>Ejemplos completos</li>
+                    <li>Gran comunidad</li>
+                    <li>1000+ estudios publicados</li>
+                </ul>
+                <a href="/jspsych" class="btn">Acceder →</a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>🔬 Colección mantenida con fines de investigación y educación</p>
+            <p>Puerto 8080 (HTTP) | Todas las aplicaciones dockerizadas</p>
+            <p>Acceso directo: Tatool (3003) | jsPsych (3006)</p>
+        </div>
+    </div>
+</body>
+</html>
